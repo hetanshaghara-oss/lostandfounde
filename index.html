@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+    <style>
+      body {
+        margin: 0;
+      
+    font-family: 'Poppins', sans-serif;
+
+      }
+
+      /* Navbar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #0d3b75;
+        padding: 12px 40px;
+        color: white;
+      }
+
+      /* Logo + Name */
+      .nav-left {
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-left img {
+        height: 40px;
+        margin-right: 10px;
+        border: 2px solid black;
+        border-radius: 50%;
+      }
+
+      /* Menu Links */
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        margin: 0 15px;
+        font-size: 16px;
+      }
+
+      .nav-links a:hover {
+        text-decoration: underline;
+      }
+
+      /* Buttons */
+      .nav-buttons button {
+        margin-left: 10px;
+        padding: 7px 14px;
+        border-radius: 5px;
+        border: 1px solid white;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+      }
+
+      .signup-btn {
+        background: #f57c00;
+        border: none;
+      }
+
+      .signup-btn:hover {
+        background: #e46d00;
+      }
+      .hero {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+
+    /* HERO BACKGROUND IMAGE SLOT */
+    background: url("hero-image.jpg") no-repeat center/cover;
+}
+
+.hero-content {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.browse-btn {
+    background: #1976d2;
+    color: white;
+}
+
+.report-btn {
+    background: #f57c00;
+    color: white;
+}
+
+.hero button:hover {
+    opacity: 0.9;
+}
+/* how section */
+.how-section {
+    padding: 40px 10%;
+    background: #f3f4f6;
+    text-align: center;
+     position: relative;
+
+    /* BACKGROUND IMAGE SLOT */
+    background: url("hw-bg.jpg") center/cover no-repeat;
+
+}
+/* .how-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.85);
+}
+
+.how-section > * {
+    position: relative;
+} */
+
+
+
+.how-section h2 {
+    color: #1b3b6f;
+    margin-bottom: 30px;
+}
+
+.steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 30%;
+}
+
+.step img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.step h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.step p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .steps {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .step {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+    }
+}
+/* card-section */
+.card-section{
+    display:flex;
+    border:2px solid black;
+    
+
+
+}
+.card-section img{
+    height:200px;
+    width:200px;
+}
+.card {
+ border: 1px solid black;
+ margin-left: 6px;
+ margin-top: 20px;
+}
+/* footer */
+
+.footer {
+    background: #0d3b75;
+    color: white;
+    padding: 20px 10%;
+   
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+      
+}
+
+.footer-box {
+    width: 30%;
+}
+
+.footer-box h3 {
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    /* padding-bottom: 6px;
+    margin-bottom: 6px; */
+}
+
+.footer-box p {
+    margin: 4px 0;
+    font-size: 10px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .footer-box {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar Start -->
+    <div class="navbar">
+      <!-- Left Side Logo -->
+      <div class="nav-left">
+        <!-- LOGO IMAGE SLOT -->
+        <img src="logo.jpg.png" alt="Logo" />
+        <h2>Campus Lost & Found</h2>
+      </div>
+
+      <!-- Middle Links -->
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Browse Items</a>
+        <a href="#">Report Lost</a>
+        <a href="#">Report Found</a>
+      </div>
+
+      <!-- Right Buttons -->
+      <div class="nav-buttons">
+        <button>Login</button>
+        <button class="signup-btn">Sign Up</button>
+      </div>
+    </div>
+    <!-- Hero section  -->
+     <div class="hero">
+    <div class="hero-content">
+        <h1>Lost something on campus?</h1>
+        <button class="browse-btn">Browse Lost Items</button>
+        <button class="report-btn">Report an Item</button>
+    </div>
+</div>
+<!-- HOW SECTION -->
+ <section class="how-section">
+    <h2>How It Works</h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <!-- ICON SLOT -->
+            <img src="step1-icon.jpg.jpeg">
+            <div>
+                <h3>Report a Loss</h3>
+                <p>Tell campus community what item you lost.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <!-- ICON SLOT -->
+            <img src="step2-icon.jpg.jpeg">
+            <div>
+                <h3>Find & Upload</h3>
+                <p>Upload details of found items.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <!-- ICON SLOT -->
+            <img src="step3-icon.jpg.jpeg">
+            <div>
+                <h3>Connect & Reclaim</h3>
+                <p>Contact finder and reclaim item.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- card section -->
+ <!-- card1 -->
+ <div class="card-section">
+      <div class="card" style="width: 18rem;">
+  <img src="card-image1.jpg.jpeg" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+<!-- card2 -->
+ <div class="card" style="width: 18rem;">
+  <img src="card-image2.jpg.jpeg" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+<!-- card3 -->
+ <div class="card" style="width: 18rem;">
+  <img src="card-image3.jpg.jpeg" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+<!-- card4 -->
+ <div class="card" style="width: 18rem;">
+  <img src="card-image4.jpg.webp" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+<!-- card5 -->
+ <div class="card" style="width: 18rem;">
+  <img src="card-image5.jpg.jpeg" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+ 
+ </div>
+ <!-- footer-section -->
+ 
+  <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Contact Us -->
+        <div class="">
+            <h4>Contact Us</h4>
+           
+            <p>
+
+                <!-- EMAIL ICON SLOT -->
+                Email: info@campuslostfound.com
+            </p>
+            <p style="font-size: 10px; margin-bottom:1px;">
+                <!-- PHONE ICON SLOT -->
+                Phone: +123 456 7890
+            </p>
+        </div>
+
+        <!-- About Us -->
+        <div class="footer-box">
+            <h3>About Us</h3>
+            <p>
+                A central platform for lost and found items on campus.
+            </p>
+        </div>
+
+        <!-- Our Team -->
+        <div class="footer-box">
+            <h3>Our Team</h3>
+            <p>
+                Meet the developers behind the project.
+            </p>
+        </div>
+
+    </div>
+</footer>
+ 
+       
+  </body>
+</html>

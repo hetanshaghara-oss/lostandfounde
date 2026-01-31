@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* ---------- NAVBAR ---------- */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #0d3b75;
+        padding: 12px 40px;
+        color: white;
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-left img {
+        height: 40px;
+        margin-right: 10px;
+        border-radius: 50%;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        margin: 0 15px;
+      }
+
+      .nav-buttons button {
+        margin-left: 10px;
+        padding: 7px 14px;
+        border-radius: 5px;
+        border: 1px solid white;
+        background: transparent;
+        color: white;
+      }
+
+      .signup-btn {
+        background: #f57c00;
+        border: none;
+      }
+      .browse-header {
+        background: #f5f6fa;
+        padding: 40px 10%;
+      }
+
+      .browse-header h1 {
+        text-align: center;
+        color: #1b3b6f;
+        margin-bottom: 30px;
+      }
+
+      /* Filter Box */
+      .filter-box {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .filter-row {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .filter-row select,
+      .filter-row input {
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        flex: 1;
+      }
+
+      .search-btn {
+        background: #1976d2;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+      }
+
+      /* Bottom Info Row */
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #555;
+      }
+
+      .info-row select {
+        padding: 5px;
+        border-radius: 5px;
+      }
+      .items-container {
+        padding: 20px 10% 60px;
+        background: #f5f6fa;
+      }
+
+      .items-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .item-card {
+        display: flex;
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .item-left {
+        display: flex;
+        gap: 15px;
+      }
+
+      .item-left img {
+        width: 120px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .item-details h3 {
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .item-details p {
+        margin: 5px 0;
+        color: #555;
+        font-size: 14px;
+      }
+
+      /* Status Badges */
+      .badge {
+        padding: 3px 8px;
+        border-radius: 5px;
+        font-size: 12px;
+        color: white;
+        margin-right: 5px;
+      }
+
+      .lost {
+        background: #e74c3c;
+      }
+
+      .found {
+        background: #2ecc71;
+      }
+
+      /* Button */
+      .view-btn {
+        background: #1976d2;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+      }
+
+      /* Mobile */
+      @media (max-width: 768px) {
+        .items-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .item-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+      }
+      .pagination-container {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0 60px;
+    background: #f5f6fa;
+}
+
+.pagination {
+    display: flex;
+    gap: 8px;
+}
+
+.page-btn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: #e0e3ea;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.page-btn.active {
+    background: #1976d2;
+    color: white;
+}
+
+.page-btn:hover {
+    background: #cdd2db;
+}
+.pagination-container{
+    margin-top: 10px;
+}
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <div class="nav-left">
+        <img src="logo.jpg.png" />
+        <h3>Campus Lost & Found</h3>
+      </div>
+
+      <div class="nav-links">
+        <a href="index2.html">Home</a>
+        <a href="#">Browse Items</a>
+        <a href="#">Report Lost</a>
+        <a href="#">Report Found</a>
+      </div>
+
+      <div class="nav-buttons">
+        <button>Login</button>
+        <button class="signup-btn">Sign Up</button>
+      </div>
+    </div>
+    <section class="browse-header">
+      <h1>Browse Lost & Found Items</h1>
+
+      <div class="filter-box">
+        <div class="filter-row">
+          <select>
+            <option>All Categories</option>
+            <option>Mobile</option>
+            <option>Bag</option>
+            <option>Keys</option>
+            <option>Wallet</option>
+          </select>
+
+          <select>
+            <option>All Status</option>
+            <option>Lost</option>
+            <option>Found</option>
+          </select>
+
+          <input type="text" placeholder="Search items..." />
+
+          <button class="search-btn">Search</button>
+        </div>
+
+        <div class="info-row">
+          <div>Showing 1–6 of 50 items</div>
+
+          <div>
+            Sort by
+            <select>
+              <option>Date (Newest First)</option>
+              <option>Date (Oldest First)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="items-container">
+      <div class="items-grid">
+        <!-- ITEM -->
+        <div class="item-card">
+          <div class="item-left">
+            <img src="item1.jpg" />
+
+            <div class="item-details">
+              <h3><span class="badge lost">Lost</span> Blue Backpack</h3>
+              <p>Lost near campus library.</p>
+              <p>April 26, 2024</p>
+              <p>Uploaded: John Doe</p>
+            </div>
+          </div>
+
+          <button class="view-btn">View Details</button>
+        </div>
+
+        <!-- ITEM -->
+        <div class="item-card">
+          <div class="item-left">
+            <img src="item2.jpg" />
+
+            <div class="item-details">
+              <h3><span class="badge found">Found</span> Set of Keys</h3>
+              <p>Found near cafeteria.</p>
+              <p>April 25, 2024</p>
+              <p>Uploaded: Jane Smith</p>
+            </div>
+          </div>
+
+          <button class="view-btn">View Details</button>
+        </div>
+
+        <!-- ITEM -->
+        <div class="item-card">
+          <div class="item-left">
+            <img src="item3.jpg" />
+
+            <div class="item-details">
+              <h3><span class="badge lost">Lost</span> Black Smartphone</h3>
+              <p>Lost in auditorium.</p>
+              <p>April 24, 2024</p>
+              <p>Uploaded: John Doe</p>
+            </div>
+          </div>
+
+          <button class="view-btn">View Details</button>
+        </div>
+
+        <!-- ITEM -->
+        <div class="item-card">
+          <div class="item-left">
+            <img src="item4.jpg" />
+
+            <div class="item-details">
+              <h3><span class="badge found">Found</span> Silver Laptop</h3>
+              <p>Found in Room 210.</p>
+              <p>April 22, 2024</p>
+              <p>Uploaded: Emily Johnson</p>
+            </div>
+          </div>
+
+          <button class="view-btn">View Details</button>
+        </div>
+
+        <!-- ITEM -->
+        <div class="item-card">
+          <div class="item-left">
+            <img src="item5.jpg" />
+
+            <div class="item-details">
+              <h3><span class="badge lost">Lost</span> Black Wallet</h3>
+              <p>Lost on football field.</p>
+              <p>April 20, 2024</p>
+              <p>Uploaded: Jane Smith</p>
+            </div>
+          </div>
+
+          <button class="view-btn">View Details</button>
+        </div>
+
+        <!-- ITEM -->
+        <div class="item-card">
+          <div class="item-left">
+            <img src="item6.jpg" />
+
+            <div class="item-details">
+              <h3><span class="badge found">Found</span> Water Bottle</h3>
+              <p>Found at campus gym.</p>
+              <p>April 13, 2024</p>
+              <p>Uploaded: Mark Brown</p>
+            </div>
+          </div>
+
+          <button class="view-btn">View Details</button>
+        </div>
+      </div>
+    </section>
+    <div class="pagination-container">
+    <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">4</button>
+        <button class="page-btn">5</button>
+        <button class="page-btn">&gt;</button>
+    </div>
+</div>
+  </body>
+</html>
